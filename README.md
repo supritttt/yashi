@@ -1,4 +1,4 @@
-# A Little World Called ASMITA
+# A Little World Called YASHI
 
 A playful four-page React and Vite website inside a Windows 95-inspired desktop, styled in royal purple, white, and electric magenta. Explore a Y2K scrapbook of 12 photos, a camera-powered PhotoBooth, a photo editor, mini-games, music, and tiny surprises.
 
@@ -30,10 +30,10 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 
 ## Explore it
 
-- Explore the desktop using its icons, windows, Start menu, and taskbar. On phones, touch and drag icons to move them, then tap to open. ASMITA.exe starts closed; click its icon once to open it. Other icons open with a double-click on desktop or a single tap on touch screens.
+- Explore the desktop using its icons, windows, Start menu, and taskbar. On phones, touch and drag icons to move them, then tap to open. YASHI.exe starts closed; click its icon once to open it. Other icons open with a double-click on desktop or a single tap on touch screens.
 - Personalize the wallpaper, icon style and size, and desktop stickers. The setup is saved in your browser and can be shared with a link.
 - Use the in-site navigation to move between **Home**, **Scrapbook**, **Playroom**, and **Birthday**; browser back and forward work too.
-- Home features a photo of ASMITA; the Scrapbook contains all 12 gallery photos.
+- Home is ready for Yashi's photo; the Scrapbook is ready for the gallery photos.
 - The supplied video plays muted in a loop as a softly blurred, purple-magenta desktop wallpaper. Reduced-motion preferences use the static gradient wallpaper instead.
 - Custom-drawn vector cat stickers are sprinkled through the main sections as lightweight decorations.
 - Five cat stickers hide their own sweet notes; find them all to unlock a bonus message.
@@ -70,4 +70,3 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 - Page turns, photo reveals, and other small animations respect the system's reduced-motion preference.
 - The interface supports keyboard navigation, includes a skip-to-content link, and shows focus styles. The custom heart cursor is decorative; standard browser controls remain available.
 
-The social-preview still in `public/asmita-bokeh-poster.jpg` is from [Denys Gromov on Pexels](https://www.pexels.com/video/romantic-heart-shaped-bokeh-at-night-30369883/) and is used under the [Pexels license](https://www.pexels.com/license/).

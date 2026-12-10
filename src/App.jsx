@@ -996,7 +996,7 @@ function PhotoBooth() {
               <a
                 className="button button-dark"
                 href={resultUrl}
-                download={resultMode === 'polaroid' ? 'asmita-y2k-polaroid.png' : 'asmita-y2k-photo-strip.png'}
+                download={resultMode === 'polaroid' ? 'yashi-y2k-polaroid.png' : 'yashi-y2k-photo-strip.png'}
                 aria-label={resultMode === 'polaroid' ? 'Save your PNG Polaroid photo to this device' : 'Save your PNG photo strip to this device'}
               >
                 save {resultMode === 'polaroid' ? 'Polaroid' : 'strip'} to your device <span>↓</span>
@@ -1025,7 +1025,7 @@ const pageLabels = {
   birthday: 'birthday',
 };
 const desktopPageApps = [
-  { id: 'home', label: 'ASMITA.exe', page: 'home' },
+  { id: 'home', label: 'YASHI.exe', page: 'home' },
   { id: 'scrapbook', label: 'Scrapbook', page: 'scrapbook' },
   { id: 'playroom', label: 'Playroom', page: 'playroom' },
   { id: 'birthday', label: 'Birthday', page: 'birthday' },
@@ -1047,11 +1047,11 @@ const desktopIconSizeOptions = [
   { id: 'large', label: 'Big icons' },
 ];
 const desktopStickerOptions = ['✦', '♡', '🦋', '🌸', '🪩', '⭐', '🎀', '🍒'];
-const desktopCustomizationStorageKey = 'asmita-desktop-customization-v1';
+const desktopCustomizationStorageKey = 'yashi-desktop-customization-v1';
 const MAX_DESKTOP_STICKERS = 12;
 const desktopUtilityApps = [
   { id: 'computer', label: 'My Computer', title: 'My Computer' },
-  { id: 'mixtape', label: 'Mixtape Player', title: 'ASMITA Mixtape' },
+  { id: 'mixtape', label: 'Mixtape Player', title: 'YASHI Mixtape' },
   { id: 'readme', label: 'Read Me', title: 'A little note.txt' },
   { id: 'personalize', label: 'Personalize', title: 'Personalize Desktop' },
 ];
@@ -1722,7 +1722,7 @@ function App() {
   const [easterEggMessage, setEasterEggMessage] = useState('');
   const [foundCats, setFoundCats] = useState([]);
   const [catHuntMessage, setCatHuntMessage] = useState('');
-  const [complimentFact, setComplimentFact] = useState('ASMITA is ridiculously easy to adore.');
+  const [complimentFact, setComplimentFact] = useState('YASHI is ridiculously easy to adore.');
   const [complimentsServed, setComplimentsServed] = useState(0);
   const [heartGameActive, setHeartGameActive] = useState(false);
   const [heartGameTimeLeft, setHeartGameTimeLeft] = useState(10);
@@ -1818,7 +1818,7 @@ function App() {
     const app = desktopUtilityApps.find((item) => item.id === id) || (pageApp && {
       id,
       label: pageApp.label,
-      title: pageApp.id === 'home' ? 'ASMITA.exe — home' : `${pageApp.label} — ASMITA.exe`,
+      title: pageApp.id === 'home' ? 'YASHI.exe — home' : `${pageApp.label} — YASHI.exe`,
       iconId: pageApp.id,
       page: pageApp.page,
     });
@@ -2299,7 +2299,7 @@ function App() {
 
     return (
       <div className="desktop-utility-content desktop-readme-content">
-        <p className="desktop-utility-eyebrow">ASMITA.EXE · VERSION 2.0</p>
+        <p className="desktop-utility-eyebrow">YASHI.EXE · VERSION 2.0</p>
         <h2>A little world, now with windows.</h2>
         <p>The Y2K colors, photos, stickers, music, and tiny surprises are still right here. This desktop is just a new way to wander around.</p>
         <p className="desktop-utility-footnote">Tap an icon once on touch screens; double-click on desktop, or open Start. Made with extra love ♡</p>
@@ -2897,7 +2897,7 @@ function App() {
       <div className="desktop-wallpaper" aria-hidden="true">
         <span className="desktop-wallpaper-tint" />
       </div>
-      <div className="desktop-status" aria-hidden="true">ASMITA.EXE · Y2K SYSTEM ONLINE</div>
+      <div className="desktop-status" aria-hidden="true">YASHI.EXE · Y2K SYSTEM ONLINE</div>
       <div ref={desktopIconsElement} className="desktop-icons" role="group" aria-label="Desktop applications">
         {desktopPageApps.map((app) => (
           <button
@@ -3004,15 +3004,15 @@ function App() {
             onPointerDown={(event) => startDesktopWindowDrag(event, 'website')}
           >
             <span className="desktop-window-app-icon"><DesktopPixelIcon appId={websiteTaskbarApp.id} /></span>
-            <strong id="desktop-window-title-website">ASMITA.exe — {pageLabels[currentPage]}</strong>
+            <strong id="desktop-window-title-website">YASHI.exe — {pageLabels[currentPage]}</strong>
             <div className="desktop-window-controls">
-              <button type="button" aria-label="Minimize ASMITA.exe" onClick={() => minimizeDesktopWindow('website')}>−</button>
+              <button type="button"               aria-label="Minimize YASHI.exe" onClick={() => minimizeDesktopWindow('website')}>−</button>
               <button
                 type="button"
-                aria-label={websiteWindow.maximized ? 'Restore ASMITA.exe' : 'Maximize ASMITA.exe'}
+                aria-label={websiteWindow.maximized ? 'Restore YASHI.exe' : 'Maximize YASHI.exe'}
                 onClick={() => toggleMaximizeDesktopWindow('website')}
               >{websiteWindow.maximized ? '❐' : '□'}</button>
-              <button type="button" aria-label="Close ASMITA.exe" onClick={() => closeDesktopWindow('website')}>×</button>
+              <button type="button" aria-label="Close YASHI.exe" onClick={() => closeDesktopWindow('website')}>×</button>
             </div>
           </header>
           <div className="desktop-window-content">
@@ -3031,7 +3031,7 @@ function App() {
         Skip to content
       </a>
       <div className="top-strip" aria-label="Site status">
-        <span>✿ ASMITA'S LITTLE CORNER OF THE INTERNET ✿</span>
+        <span>✿ YASHI'S LITTLE CORNER OF THE INTERNET ✿</span>
         <span className="online"><i /> ONLINE & THINKING OF YOU<button type="button" className="top-strip-secret" onClick={openHiddenLetter} aria-label="A tiny hidden sparkle">✦</button></span>
       </div>
 
@@ -3039,7 +3039,7 @@ function App() {
         <a
           className="wordmark"
           href="#home"
-          aria-label="A Little World Called ASMITA home"
+          aria-label="A Little World Called YASHI home"
           onClick={() => {
             wordmarkClicks.current += 1;
             if (wordmarkClicks.current >= 5) {
@@ -3048,7 +3048,7 @@ function App() {
             }
           }}
         >
-          <span className="wordmark-star">✳</span> ASMITA.exe
+          <span className="wordmark-star">✳</span> YASHI.exe
         </a>
         <nav className="site-navigation" aria-label="Main navigation">
           {desktopPageApps.map((app) => (
@@ -3104,7 +3104,7 @@ function App() {
           <div className="hero-sticker sticker-top">100%<br />cutie</div>
           <div className="hero-copy">
             <p className="eyebrow"><span>✦</span> YOU HAVE ENTERED A VERY SPECIAL PLACE <span>✦</span></p>
-            <h1 id="hero-title">A Little World<br />Called <span>ASMITA</span><b>♡</b></h1>
+            <h1 id="hero-title">A Little World<br />Called <span>YASHI</span><b>♡</b></h1>
             <p className="hero-intro">A tiny corner of the internet for one very<br className="desktop-break" /> lovely human. (Yes, you.)</p>
             <div className="hero-actions">
               <a className="button button-pink" href="#playroom">come on in <span>↓</span></a>
@@ -3118,7 +3118,7 @@ function App() {
         <div className="ticker" aria-label="A little reminder">
           <div className="ticker-track">
             {Array.from({ length: 4 }, (_, index) => (
-              <span key={index}>MADE WITH A SILLY AMOUNT OF AFFECTION <b>♥</b> ASMITA FAN CLUB PRESIDENT: ME <b>♥</b> YOU MAKE THE INTERNET CUTER <b>♥</b>&nbsp;</span>
+              <span key={index}>MADE WITH A SILLY AMOUNT OF AFFECTION <b>♥</b> YASHI FAN CLUB PRESIDENT: ME <b>♥</b> YOU MAKE THE INTERNET CUTER <b>♥</b>&nbsp;</span>
             ))}
           </div>
         </div>
@@ -3128,7 +3128,8 @@ function App() {
           <div>
             <p className="eyebrow">A NOTE FROM YOUR INTERNET BESTIE</p>
             <h2>Some people just make<br className="desktop-break" /> everything a little brighter.</h2>
-            <p>This little webpage is a pocket-sized reminder that you are pretty wonderful, ASMITA. Click around, stay awhile, and take a tiny piece of happy with you.</p>
+            <p>This little webpage is a pocket-sized reminder that you are pretty wonderful, YASHI. Click around, stay awhile, and take a tiny piece of happy with you.</p>
+            <p><a href="https://www.instagram.com/yashhiii_p/" target="_blank" rel="noreferrer">@yashhiii_p</a></p>
           </div>
           <HiddenCatSticker
             id="intro"
@@ -3147,14 +3148,14 @@ function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">A VERY IMPORTANT COLLECTION</p>
-              <h2 className="reveal-heading" id="gallery-title">The ASMITA scrapbook <span>✿</span></h2>
+              <h2 className="reveal-heading" id="gallery-title">The YASHI scrapbook <span>✿</span></h2>
             </div>
-            <p className="section-aside">{photos.length} little windows<br />into your world ♡</p>
+            <p className="section-aside">little windows<br />into your world ♡</p>
           </div>
           <div className="photo-deck" ref={deckRef} aria-hidden="true">
             <span className="deck-card deck-card-back" />
             <span className="deck-card deck-card-middle" />
-            <span className="deck-card deck-card-front">{photos.length}<span>♡</span></span>
+            <span className="deck-card deck-card-front"><span>♡</span></span>
             <span className="deck-label">LITTLE MEMORIES</span>
           </div>
           <PhotoWeb>
@@ -3173,7 +3174,7 @@ function App() {
             ))}
           </PhotoWeb>
           <p className="gallery-footnote">
-            {photos.length} little memories, gathered with a whole lot of love <span>✧</span>
+            little memories, gathered with a whole lot of love <span>✧</span>
             <span className="cat-sticker cat-sticker--inline" aria-hidden="true"><CatStickerArt variant="pink" /></span>
           </p>
         </section>
@@ -3311,7 +3312,7 @@ function App() {
         <section className="birthday-teaser section-wrap" aria-labelledby="birthday-title">
           <span className="birthday-teaser-sparkle" aria-hidden="true">✦</span>
           <span className="cat-sticker cat-sticker--birthday" aria-hidden="true"><CatStickerArt variant="lavender" /></span>
-          <p className="eyebrow">DECEMBER 20 · ASMITA'S DAY</p>
+          <p className="eyebrow">DECEMBER 20 · YASHI'S DAY</p>
           <h2 className="reveal-heading" id="birthday-title">A little surprise is counting down...</h2>
           <p className="birthday-teaser-copy">Pookie is keeping one more tiny secret safe for your special day.</p>
           {!birthdayCountdown.isBirthday ? (
@@ -3325,7 +3326,7 @@ function App() {
               <span><strong>{String(birthdayCountdown.seconds).padStart(2, '0')}</strong><small>seconds</small></span>
             </div>
           ) : (
-            <p className="birthday-is-today" role="status">It's your day, ASMITA! The secret is ready. ♡</p>
+            <p className="birthday-is-today" role="status">It's your day, YASHI! The secret is ready. ♡</p>
           )}
           <button
             type="button"
@@ -3343,7 +3344,7 @@ function App() {
 
       <footer className="site-footer">
         <span className="cat-sticker cat-sticker--footer" aria-hidden="true"><CatStickerArt variant="wink" /></span>
-        <a href="#home" className="footer-wordmark">ASMITA.exe</a>
+        <a href="#home" className="footer-wordmark">YASHI.exe</a>
         <p>made on the internet, with extra love <span>♥</span></p>
         <button
           type="button"
@@ -3458,7 +3459,7 @@ function App() {
           <div className="letter-content letter-revealed">
             <span className="letter-icon" aria-hidden="true">💌</span>
             <p className="eyebrow">A LITTLE LETTER, JUST FOR YOU</p>
-            <h2 id="letter-heading">Dear ASMITA,</h2>
+            <h2 id="letter-heading">Dear YASHI,</h2>
             <p className="letter-body">If this tiny corner of the internet made you smile even a little, then it did exactly what it was made to do. You bring a lovely kind of magic wherever you go, and I hope you never forget how special you are. Keep being your wonderful self, okay?</p>
             <p className="letter-signoff">With a little extra affection,<br /><strong>Rohan / Suprit ♡</strong></p>
             <button className="button button-dark" type="button" onClick={closeLetter}>keep this feeling <span>✧</span></button>
@@ -3477,7 +3478,7 @@ function App() {
         <div className="letter-content letter-revealed">
           <span className="letter-icon" aria-hidden="true">✦</span>
           <p className="eyebrow">A TINY SECRET, KEPT FOR LATER</p>
-          <h2 id="hidden-letter-heading">For ASMITA, who makes everything softer.</h2>
+          <h2 id="hidden-letter-heading">For YASHI, who makes everything softer.</h2>
           <p className="letter-body">Some little treasures are not meant to be obvious. They are hidden in the quiet corners, waiting for the right person to notice them. And you are exactly the kind of person who deserves to find them. You are kind, bright, and so much more lovely than you know. Keep being the warm, beautiful light that you are.</p>
           <p className="letter-signoff">With a tiny little sparkle and a whole lot of love,<br /><strong>the secret keeper ♡</strong></p>
           <button className="button button-dark" type="button" onClick={() => setHiddenLetterOpen(false)}>keep this sparkle <span>✧</span></button>
@@ -3508,7 +3509,7 @@ function App() {
         <div className="birthday-content">
           <span className="birthday-cake" aria-hidden="true">🎂</span>
           <p className="eyebrow">TODAY IS ALL YOURS</p>
-          <h2 id="birthday-surprise-title">Happy birthday, ASMITA!</h2>
+          <h2 id="birthday-surprise-title">Happy birthday, YASHI!</h2>
           <p className="birthday-message">I hope this next trip around the sun brings you the kind of joy you give everyone else: big laughs, soft days, favorite songs, and a hundred little reasons to feel loved. You deserve all of it.</p>
           <p className="birthday-music-note">There's a song waiting just for you ♡</p>
           <button type="button" className="button button-dark" onClick={() => openUtilityWindow('mixtape')}>
@@ -3628,7 +3629,7 @@ function App() {
           onClick={(event) => event.stopPropagation()}
         >
           <div className="desktop-start-brand">
-            <span>ASMITA<span>.exe</span></span>
+            <span>YASHI<span>.exe</span></span>
             <small>Y2K EDITION</small>
           </div>
           <div className="desktop-start-content">
@@ -3659,7 +3660,7 @@ function App() {
           style={{ left: `${desktopContextMenu.x}px`, top: `${desktopContextMenu.y}px` }}
           onClick={(event) => event.stopPropagation()}
         >
-          <button type="button" role="menuitem" onClick={() => openWebsiteWindow(currentPage)}>Open ASMITA.exe</button>
+          <button type="button" role="menuitem" onClick={() => openWebsiteWindow(currentPage)}>Open YASHI.exe</button>
           <button type="button" role="menuitem" onClick={() => openUtilityWindow('computer')}>Open My Computer</button>
           <button type="button" role="menuitem" onClick={() => openUtilityWindow('personalize')}>Personalize desktop</button>
           <div className="desktop-start-rule" />

@@ -1,4 +1,4 @@
-const CACHE_PREFIX = 'asmita-pwa-';
+const CACHE_PREFIX = 'yashi-pwa-';
 const CACHE_VERSION = 'v2';
 const APP_CACHE = `${CACHE_PREFIX}app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
@@ -10,8 +10,6 @@ const SHELL_FILES = [
   'apple-touch-icon.png',
   'pwa-icon-192.png',
   'pwa-icon-512.png',
-  'asmita-bokeh-poster.jpg',
-  'asmita-01-640.webp',
   'filter-preview-sample.jpg',
 ];
 

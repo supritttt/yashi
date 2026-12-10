@@ -618,7 +618,7 @@ export default function MixtapePlayerWindow({ minimized = false }) {
     <div className="mixtape-player-app">
       <header className="mixtape-heading">
         <div>
-          <p className="mixtape-eyebrow">ASMITA.EXE · MUSIC DESK</p>
+          <p className="mixtape-eyebrow">YASHI.EXE · MUSIC DESK</p>
           <h2>Mixtape Player <span aria-hidden="true">♫</span></h2>
         </div>
         <p className="mixtape-heading-note">discover · collect · replay</p>

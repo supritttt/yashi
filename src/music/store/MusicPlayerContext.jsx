@@ -7,7 +7,7 @@ import {
   useState,
 } from 'react';
 
-const STORAGE_KEY = 'asmita-mixtape-library-v1';
+const STORAGE_KEY = 'yashi-mixtape-library-v1';
 const EMPTY_LIBRARY = {
   likedTracks: [],
   playlists: [],
