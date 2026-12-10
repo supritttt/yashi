@@ -1,13 +1,6 @@
-import { useEffect, useRef } from 'react';
 import './song-player.css';
 
-export default function SongPlayerWindow({ minimized = false }) {
-  const audioRef = useRef(null);
-
-  useEffect(() => {
-    if (minimized) audioRef.current?.pause();
-  }, [minimized]);
-
+export default function SongPlayerWindow() {
   return (
     <section className="song-player-window-app" aria-labelledby="song-player-title">
       <header className="song-player-heading">
@@ -21,7 +14,7 @@ export default function SongPlayerWindow({ minimized = false }) {
           <h3>Lovely</h3>
           <p>Kanika Kapoor · Happy New Year</p>
         </div>
-        <audio ref={audioRef} controls preload="metadata" src="/yashi-song.mp3">
+        <audio controls preload="metadata" src="/yashi-song.mp3">
           Your browser does not support audio playback.
         </audio>
       </div>

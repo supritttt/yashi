@@ -33,15 +33,15 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 - Explore the desktop using its icons, windows, Start menu, and taskbar. On phones, touch and drag icons to move them, then tap to open. YASHI.exe starts closed; click its icon once to open it. Other icons open with a double-click on desktop or a single tap on touch screens.
 - Personalize the wallpaper, icon style and size, and desktop stickers. The setup is saved in your browser and can be shared with a link.
 - Use the in-site navigation to move between **Home**, **Scrapbook**, **Playroom**, and **Birthday**; browser back and forward work too.
-- Home is ready for Yashi's photo; the Scrapbook is ready for the gallery photos.
+- Home features Yashi's birthday portrait; the Scrapbook contains all 18 supplied photos.
 - The supplied video plays muted in a loop as a softly blurred, purple-magenta desktop wallpaper. Reduced-motion preferences use the static gradient wallpaper instead.
 - Custom-drawn vector cat stickers are sprinkled through the main sections as lightweight decorations.
 - Five cat stickers hide their own sweet notes; find them all to unlock a bonus message.
-- The Playroom includes a happy-thought jar, date-idea generator, compliment vending machine, and a heart-catching game: catch five hearts in 10 seconds to win a tiny prize.
+- The Playroom includes a happy-thought jar, date-idea generator, compliment vending machine, and a heart-catching game: catch five hearts in 10 seconds to see Yashi's looping birthday video.
 - The scrapbook uses a hand-drawn gallery line, the purple-white-magenta palette, and chrome-inspired Y2K accents.
 - The scrapbook cards shuffle into place as you scroll; Pookie blinks, the happy-thought notes animate in, and buttons pop a tiny heart. Reduced-motion preferences are respected.
 - A live countdown points to December 16; the birthday surprise stays sealed until that date, then opens with a personal greeting, photo highlights, confetti, and Yashi's song.
-- Open the **Song Player** desktop icon to play the supplied “Lovely” song using the browser's audio controls.
+- Open the **Song Player** desktop icon to play the supplied “Lovely” song using the browser's audio controls. Playback continues when the window is minimized; closing the window stops it.
 - Pookie hides the first letter. Tap the mascot five times in a row to find it, then enter **Rohan** or **Suprit** (capitalization does not matter) to reveal the letter.
 - A second, much subtler letter is tucked away near the status strip: click the tiny sparkle in the top bar seven times to uncover it.
 - On desktop, Pookie follows the mouse, looks toward the pointer, and smiles when you hover or tap it. It pauses under the pointer so it is easy to click; on touch screens it stays in the corner.

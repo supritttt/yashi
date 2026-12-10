@@ -458,15 +458,15 @@ h1, h2, p { margin-top: 0; }
 .hero-art { position: relative; display: grid; place-items: center; min-height: 390px; }
 .hero-photo {
   position: relative;
-  width: min(270px, 75%);
+  width: min(310px, 85%);
   padding: 12px 12px 38px;
   background: #fff;
   box-shadow: 0 22px 48px #35263a24;
   transform: rotate(4deg);
   animation: float-photo 6s ease-in-out infinite;
 }
-.hero-photo > picture { display: block; }
-.hero-photo img { width: 100%; height: 305px; object-fit: cover; object-position: center 34%; }
+.hero-photo > picture { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+.hero-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
 .photo-label { position: absolute; right: 0; bottom: 12px; left: 0; color: #795878; text-align: center; font: 9px var(--mono); letter-spacing: .1em; }
 .hero-sticker { position: absolute; z-index: 2; display: grid; place-content: center; width: 75px; height: 75px; border: 1px dashed #fff; border-radius: 47% 53% 15% 19%; color: var(--ink); background: var(--marker); text-align: center; font: italic 15px/1.1 var(--serif); box-shadow: 0 0 0 3px var(--marker); transform: rotate(-12deg); }
 .sticker-top { top: 27px; right: 4%; }
@@ -1335,8 +1335,7 @@ dialog { color: var(--ink); }
   .hero h1 { font-size: clamp(41px, 8vw, 60px); }
   .hero-intro { font-size: 13px; }
   .hero-art { min-height: 315px; }
-  .hero-photo { width: min(220px, 88%); padding: 9px 9px 32px; }
-  .hero-photo img { height: 230px; }
+  .hero-photo { width: min(250px, 95%); padding: 9px 9px 32px; }
   .photo-deck { top: 85px; }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px 14px; }
   .photo-caption { font-size: 8px; }
@@ -1370,8 +1369,7 @@ dialog { color: var(--ink); }
   .hero-actions { justify-content: center; }
   .hero-microcopy { margin: 12px auto 0; }
   .hero-art { min-height: 320px; margin-top: 5px; }
-  .hero-photo { width: min(230px, 78%); padding: 9px 9px 32px; }
-  .hero-photo img { height: 230px; }
+  .hero-photo { width: min(250px, 85%); padding: 9px 9px 32px; }
 }
 
 @media (max-width: 520px) {
@@ -1396,8 +1394,7 @@ dialog { color: var(--ink); }
   .hero-secondary-link { font-size: 8px; }
   .hero-microcopy { max-width: 160px; font-size: 7px; line-height: 1.5; }
   .hero-art { min-height: 290px; }
-  .hero-photo { width: min(230px, 78%); padding: 7px 7px 27px; }
-  .hero-photo img { height: 210px; }
+  .hero-photo { width: min(250px, 85%); padding: 7px 7px 27px; }
   .photo-label { bottom: 9px; font-size: 7px; }
   .sticker-top { top: 14px; right: -2%; }
   .sticker-bottom { bottom: 10px; left: -4%; }

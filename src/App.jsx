@@ -2,18 +2,50 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import PhotoEditor from './photo-editor/PhotoEditor';
 import SongPlayerWindow from './music/SongPlayerWindow.jsx';
 
-const photos = [];
+const photoDimensions = [
+  [1070, 1600],
+  [1053, 1600],
+  [1029, 1599],
+  [1071, 1599],
+  [1026, 1600],
+  [959, 1600],
+  [924, 1600],
+  [1006, 1600],
+  [1080, 1467],
+  [1023, 1249],
+  [1080, 1385],
+  [1080, 1462],
+  [1080, 1478],
+  [1080, 1595],
+  [1080, 1457],
+  [1080, 1400],
+  [1029, 1599],
+  [1079, 1479],
+];
+
+const photos = photoDimensions.map(([width, height], index) => {
+  const number = String(index + 1).padStart(2, '0');
+  return {
+    src: `/yashi-birthday-${number}.jpeg`,
+    width,
+    height,
+    alt: `Yashi memory ${number}`,
+    caption: `memory ${number}`,
+  };
+});
 
 const FILTER_PREVIEW_IMAGE_SRC = '/filter-preview-sample.jpg';
 
 function ResponsivePhoto({ photo, sizes, loading = 'lazy' }) {
   return (
     <picture className="responsive-photo">
-      <source
-        type="image/webp"
-        srcSet={`${photo.webp}-320.webp 320w, ${photo.webp}-640.webp 640w, ${photo.webp}-full.webp ${photo.width}w`}
-        sizes={sizes}
-      />
+      {photo.webp && (
+        <source
+          type="image/webp"
+          srcSet={`${photo.webp}-320.webp 320w, ${photo.webp}-640.webp 640w, ${photo.webp}-full.webp ${photo.width}w`}
+          sizes={sizes}
+        />
+      )}
       <img
         src={photo.src}
         alt={photo.alt}
@@ -2194,9 +2226,7 @@ function App() {
     if (id === 'mixtape') {
       return (
         <div className="mixtape-window-app">
-          <SongPlayerWindow
-            minimized={Boolean(appState?.minimized || appState?.closing)}
-          />
+          <SongPlayerWindow />
           <HiddenCatSticker
             id="music"
             placement="music"
@@ -3113,14 +3143,30 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-sticker sticker-top">100%<br />cutie</div>
           <div className="hero-copy">
-            <p className="eyebrow"><span>✦</span> YOU HAVE ENTERED A VERY SPECIAL PLACE <span>✦</span></p>
+            <p className="eyebrow"><span>✦</span> CELEBRATING YASHI'S 18TH BIRTHDAY <span>✦</span></p>
             <h1 id="hero-title">A Little World<br />Called <span>YASHI</span><b>♡</b></h1>
-            <p className="hero-intro">A tiny corner of the internet for one very<br className="desktop-break" /> lovely human. (Yes, you.)</p>
+            <p className="hero-intro">A tiny corner of the internet for your 18th birthday, made for one very lovely human. (Yes, you.)</p>
             <div className="hero-actions">
               <a className="button button-pink" href="#playroom">come on in <span>↓</span></a>
               <a className="hero-secondary-link" href="#scrapbook">peek at the scrapbook ↗</a>
             </div>
             <p className="hero-microcopy">best viewed with a little daydreaming</p>
+          </div>
+          <div className="hero-art" aria-label="Yashi's 18th birthday portrait">
+            <div className="hero-sparkle sparkle-one">✦</div>
+            <div className="hero-sparkle sparkle-two">♡</div>
+            <div className="hero-photo">
+              <ResponsivePhoto photo={photos[17]} sizes="(max-width: 600px) 70vw, 270px" loading="eager" />
+              <span className="photo-label">HAPPY 18TH, YASHI ✧</span>
+            </div>
+            <HiddenCatSticker
+              id="hero"
+              placement="hero"
+              variant="starry"
+              isFound={foundCats.includes('hero')}
+              onFind={findHiddenCat}
+            />
+            <div className="hero-sticker sticker-bottom">ur<br />a star!</div>
           </div>
           <div className="hero-scribble" aria-hidden="true">♡</div>
         </section>
@@ -3293,10 +3339,15 @@ function App() {
             </div>
             <div className={`heart-game-board${heartGameActive ? ' is-active' : ''}${heartGameWon ? ' is-reward' : ''}`} role="group" aria-label="Catch the heart game board">
               {heartGameWon ? (
-                    <div className="heart-game-win-message" role="status">
-                      <span>♡</span>
-                      <strong>You caught every heart!</strong>
-                    </div>
+                <video
+                  src="/yashi-birthday-game.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="Looping birthday celebration video reward"
+                />
               ) : heartGameActive ? (
                 <button
                   type="button"
@@ -3322,9 +3373,9 @@ function App() {
         <section className="birthday-teaser section-wrap" aria-labelledby="birthday-title">
           <span className="birthday-teaser-sparkle" aria-hidden="true">✦</span>
           <span className="cat-sticker cat-sticker--birthday" aria-hidden="true"><CatStickerArt variant="lavender" /></span>
-          <p className="eyebrow">DECEMBER 16 · YASHI'S DAY</p>
-          <h2 className="reveal-heading" id="birthday-title">A little surprise is counting down...</h2>
-          <p className="birthday-teaser-copy">Pookie is keeping one more tiny secret safe for your special day.</p>
+          <p className="eyebrow">DECEMBER 16 · YASHI'S 18TH</p>
+          <h2 className="reveal-heading" id="birthday-title">Your 18th birthday surprise is counting down...</h2>
+          <p className="birthday-teaser-copy">Pookie is keeping one more tiny secret safe for your big day.</p>
           {!birthdayCountdown.isBirthday ? (
             <div className="birthday-countdown" aria-label="Time remaining until December 16">
               <span><strong>{birthdayCountdown.days}</strong><small>days</small></span>
@@ -3519,8 +3570,17 @@ function App() {
         <div className="birthday-content">
           <span className="birthday-cake" aria-hidden="true">🎂</span>
           <p className="eyebrow">TODAY IS ALL YOURS</p>
-          <h2 id="birthday-surprise-title">Happy birthday, YASHI!</h2>
-          <p className="birthday-message">I hope this next trip around the sun brings you the kind of joy you give everyone else: big laughs, soft days, favorite songs, and a hundred little reasons to feel loved. You deserve all of it.</p>
+          <h2 id="birthday-surprise-title">Happy 18th birthday, YASHI!</h2>
+          <p className="birthday-message">Here’s to 18: big laughs, soft days, favorite songs, and a hundred little reasons to feel loved. I hope this next trip around the sun brings you all the joy you give everyone else.</p>
+          <div className="birthday-photos" aria-label="A few of Yashi's birthday memories">
+            {[photos[0], photos[8], photos[17]].map((photo) => (
+              <ResponsivePhoto
+                photo={photo}
+                sizes="(max-width: 520px) 28vw, 138px"
+                key={photo.src}
+              />
+            ))}
+          </div>
           <p className="birthday-music-note">There's a song waiting just for you ♡</p>
           <button type="button" className="button button-dark" onClick={() => openUtilityWindow('mixtape')}>
             play your song <span>♫</span>
