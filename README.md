@@ -41,7 +41,8 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 - The scrapbook uses a hand-drawn gallery line, the purple-white-magenta palette, and chrome-inspired Y2K accents.
 - The scrapbook cards shuffle into place as you scroll; Pookie blinks, the happy-thought notes animate in, and buttons pop a tiny heart. Reduced-motion preferences are respected.
 - A live countdown points to December 20; the birthday surprise stays sealed until that date, then opens with a personal greeting, photo highlights, confetti, and the mixtape.
-- The supplied “Lovely” MP3 is the site's single background track. Tap the floating player, the cassette, or **play our song** to start it; it loops while you browse. Browsers require a tap before audio can play.
+- Open the existing **Mixtape Player** desktop icon for music search, official provider playback, trending songs and artists, likes, playlists, recent history, and playback controls. The player stays in that window; minimizing or closing it pauses playback.
+- Music streams directly from the configured providers; the site does not download or rehost songs.
 - Pookie hides the first letter. Tap the mascot five times in a row to find it, then enter **Rohan** or **Suprit** (capitalization does not matter) to reveal the letter.
 - A second, much subtler letter is tucked away near the status strip: click the tiny sparkle in the top bar seven times to uncover it.
 - On desktop, Pookie follows the mouse, looks toward the pointer, and smiles when you hover or tap it. It pauses under the pointer so it is easy to click; on touch screens it stays in the corner.
@@ -53,6 +54,15 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 - The Playroom PhotoBooth provides a live filtered camera preview and lets you create a single Polaroid or a four-photo strip.
 - The camera stays off until you turn it on. Camera access requires browser permission and a secure context (HTTPS or localhost). Captures stay on your device and are not uploaded.
 - The photo editor can open or drop in an image, apply and adjust Y2K filters, undo or redo edits, compare with the original, and export a full-resolution PNG or JPG. Editing happens in your browser.
+
+## Mixtape providers
+
+1. Copy `.env.example` to `.env.local` and add the provider settings you want to use. Restart the Vite server after changing environment values.
+2. `VITE_YOUTUBE_API_KEY` enables YouTube music and artist discovery. This key is visible in the browser bundle, so restrict it in Google Cloud to your website origins and the YouTube Data API. Playback uses the official YouTube IFrame Player.
+3. `VITE_JAMENDO_CLIENT_ID` enables search and popular tracks from Jamendo. Tracks play from Jamendo's returned stream URL; check each track's linked license for usage terms.
+4. `VITE_SOUNDCLOUD_API_BASE_URL` is optional and must point to an HTTPS backend you operate. The frontend calls `GET /tracks?query=...&limit=12` and `GET /charts?kind=trending&genre=all-music&limit=12`; each endpoint should return official SoundCloud track records as an array or `{ "collection": [...] }`. The backend must use SoundCloud's authorized API/OAuth flow and keep all client secrets and tokens server-side. This Vite project does not include that backend.
+5. The player starts with a small curated set of real official YouTube videos; audio is played by YouTube's IFrame Player and is never bundled by this site. Without API credentials, live search, trending results, and artist discovery remain unavailable. The browser library stores liked tracks, playlists, recent tracks, and playback preferences locally.
+6. Hayasaka was used as a feature reference, not as a source of Saavn streams. JioSaavn's published Terms of Use restrict automated or unofficial access, including programming interfaces, unless separately permitted. The Mixtape therefore does not call the unofficial Saavn API or consume its media URLs; **Open on JioSaavn** sends searches to JioSaavn's official website for playback there.
 
 ## Touch, motion, and privacy
 

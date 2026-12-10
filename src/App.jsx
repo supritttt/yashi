@@ -1,20 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import PhotoEditor from './photo-editor/PhotoEditor';
+import MixtapePlayerWindow from './music/MixtapePlayerWindow.jsx';
 
-const photos = [
-  { src: '/asmita-01.jpeg', webp: '/asmita-01', width: 1200, height: 1600, alt: 'Asmita in a white graphic tee at night', caption: 'late-night glow' },
-  { src: '/asmita-02.jpeg', webp: '/asmita-02', width: 1200, height: 1600, alt: 'Asmita with her eyes closed in the evening light', caption: 'a quiet little moment' },
-  { src: '/asmita-03.jpeg', webp: '/asmita-03', width: 1080, height: 1080, alt: 'Asmita in blue light with a sparkly earring', caption: 'in your own light' },
-  { src: '/asmita-04.jpeg', webp: '/asmita-04', width: 1200, height: 1599, alt: 'A close-up portrait of Asmita in red light', caption: 'bold and beautiful' },
-  { src: '/asmita-05.jpeg', webp: '/asmita-05', width: 1200, height: 1599, alt: 'Asmita at a colorful character-themed shop', caption: 'a day full of color' },
-  { src: '/asmita-06.jpeg', webp: '/asmita-06', width: 1200, height: 1599, alt: 'Asmita posing in red light', caption: 'a little red magic' },
-  { src: '/asmita-07.jpeg', webp: '/asmita-07', width: 1200, height: 1600, alt: 'Asmita laughing at night', caption: 'that happy glow' },
-  { src: '/asmita-08.jpeg', webp: '/asmita-08', width: 1080, height: 1440, alt: 'Asmita with glittery eye makeup', caption: 'made of stardust' },
-  { src: '/asmita-09.jpeg', webp: '/asmita-09', width: 1200, height: 1600, alt: 'Asmita posing outdoors at night', caption: 'main character energy' },
-  { src: '/asmita-10.jpeg', webp: '/asmita-10', width: 1200, height: 1599, alt: 'A close-up selfie of Asmita in red light', caption: 'all eyes on you' },
-  { src: '/asmita-11.png', webp: '/asmita-11', width: 768, height: 1365, alt: 'Asmita posing in a red saree in blue light', caption: 'sparkle in blue and red' },
-  { src: '/asmita-12.png', webp: '/asmita-12', width: 768, height: 1365, alt: 'Asmita looking at the camera in a red saree', caption: 'a little night magic' },
-];
+const photos = [];
 
 const FILTER_PREVIEW_IMAGE_SRC = '/filter-preview-sample.jpg';
 
@@ -1322,12 +1310,6 @@ const pookieNotes = [
   'Breaking news from Pookie: you are still the main character.',
   'Pookie thinks you deserve a little treat today. Just saying. ✿',
 ];
-const trackPath = "/OFFICIAL_%20%27Lovely%27%20FULL%20VIDEO%20Song%20_%20Shah%20Rukh%20Khan%20_%20Deepika%20Padukone_Kanika%20Kapoor_%20Happy%20New%20Year%20%5BHT7g_9eNnYk%5D.mp3";
-const suppliedTrack = {
-  src: trackPath,
-  name: 'Lovely — Kanika Kapoor',
-};
-
 const konamiCode = [
   'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
   'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a',
@@ -1701,9 +1683,10 @@ function ElementTracker() {
 }
 
 function App() {
+  const isEmbeddedDesktopPage = new URLSearchParams(window.location.search).has('desktopPageWindow');
   const [currentPage, setCurrentPage] = useState(getCurrentPage);
   const [websiteWindow, setWebsiteWindow] = useState({
-    open: false,
+    open: isEmbeddedDesktopPage,
     minimized: false,
     maximized: false,
     closing: false,
@@ -1714,7 +1697,7 @@ function App() {
     zIndex: 2,
   });
   const [utilityWindows, setUtilityWindows] = useState([]);
-  const [activeWindowId, setActiveWindowId] = useState(null);
+  const [activeWindowId, setActiveWindowId] = useState(isEmbeddedDesktopPage ? 'website' : null);
   const [selectedDesktopIcon, setSelectedDesktopIcon] = useState('');
   const [initialDesktopCustomization] = useState(loadDesktopCustomization);
   const [desktopWallpaper, setDesktopWallpaper] = useState(initialDesktopCustomization.wallpaper);
@@ -1730,8 +1713,6 @@ function App() {
   const [startMenuOpen, setStartMenuOpen] = useState(false);
   const [desktopContextMenu, setDesktopContextMenu] = useState(null);
   const [desktopClock, setDesktopClock] = useState(() => new Date());
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const [musicError, setMusicError] = useState('');
   const [letterOpen, setLetterOpen] = useState(false);
   const [letterUnlocked, setLetterUnlocked] = useState(false);
   const [hiddenLetterOpen, setHiddenLetterOpen] = useState(false);
@@ -1758,7 +1739,7 @@ function App() {
   const [birthdayCountdown, setBirthdayCountdown] = useState(getBirthdayCountdown);
   const [birthdayOpen, setBirthdayOpen] = useState(false);
   const [birthdayConfettiRun, setBirthdayConfettiRun] = useState(0);
-  const [floatingPositions, setFloatingPositions] = useState({ mascot: null, music: null });
+  const [floatingPositions, setFloatingPositions] = useState({ mascot: null });
   const [pageDrag, setPageDrag] = useState(null);
   const [pageIsTearing, setPageIsTearing] = useState(false);
   const suppressPageClick = useRef(false);
@@ -1766,9 +1747,7 @@ function App() {
   const letterDialog = useRef(null);
   const hiddenLetterDialog = useRef(null);
   const birthdayDialog = useRef(null);
-  const audioRef = useRef(null);
   const mascotRef = useRef(null);
-  const musicDockRef = useRef(null);
   const galleryRef = useRef(null);
   const deckRef = useRef(null);
   const pointerPaused = useRef(false);
@@ -2176,7 +2155,7 @@ function App() {
     }
   };
 
-  const renderUtilityWindowContent = (id) => {
+  const renderUtilityWindowContent = (id, appState) => {
     const pageApp = desktopPageApps.find((app) => `page-${app.id}` === id);
     if (pageApp) {
       const pageUrl = new URL(window.location.href);
@@ -2214,15 +2193,17 @@ function App() {
 
     if (id === 'mixtape') {
       return (
-        <div className="desktop-utility-content desktop-mixtape-content">
-          <span className="desktop-mixtape-icon" aria-hidden="true">♫</span>
-          <p className="desktop-utility-eyebrow">NOW LOADING A LITTLE FEELING</p>
-          <h2>{suppliedTrack.name}</h2>
-          <p>{musicPlaying ? 'Playing on repeat, just for you.' : 'One favorite song for our little world.'}</p>
-          {musicError && <p className="desktop-window-error" role="alert">{musicError}</p>}
-          <button type="button" className="button button-pink" onClick={toggleMusic}>
-            {musicPlaying ? 'pause our song' : 'play our song'} <span>{musicPlaying ? 'Ⅱ' : '♫'}</span>
-          </button>
+        <div className="mixtape-window-app">
+          <MixtapePlayerWindow
+            minimized={Boolean(appState?.minimized || appState?.closing)}
+          />
+          <HiddenCatSticker
+            id="music"
+            placement="music"
+            variant="starry"
+            isFound={foundCats.includes('music')}
+            onFind={findHiddenCat}
+          />
         </div>
       );
     }
@@ -2507,22 +2488,6 @@ function App() {
     easterEggTimer.current = window.setTimeout(() => setEasterEggMessage(''), 5500);
   }, [letterOpen, pookieMessage]);
 
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    setMusicError('');
-    if (audio.paused) {
-      try {
-        await audio.play();
-      } catch {
-        setMusicError('The song could not start. Try pressing play again.');
-      }
-    } else {
-      audio.pause();
-    }
-  };
-
   useEffect(() => {
     if (letterOpen && !letterDialog.current?.open) {
       letterDialog.current?.showModal();
@@ -2579,13 +2544,10 @@ function App() {
 
     const moveControls = () => {
       const mascot = mascotRef.current;
-      const musicDock = musicDockRef.current;
-      if (!mascot || !musicDock) return;
+      if (!mascot) return;
 
       const mascotRect = mascot.getBoundingClientRect();
-      const musicRect = musicDock.getBoundingClientRect();
       const mascotBusy = pointerPaused.current || isInUse(mascot);
-      const musicBusy = isInUse(musicDock);
       if (window.matchMedia('(max-width: 760px)').matches) {
         const compactGap = 12;
         const viewportWidth = document.documentElement.clientWidth;
@@ -2599,13 +2561,10 @@ function App() {
             Math.max(compactGap, position.top),
           ),
         });
-        const music = musicBusy
-          ? clampPosition({ left: musicRect.left, top: musicRect.top }, musicRect)
-          : { left: compactGap, top: Math.max(compactGap, window.innerHeight - musicRect.height - compactGap) };
         const mascotPosition = pookieMessage
           ? {
             left: Math.max(compactGap, viewportWidth - mascotRect.width - compactGap),
-            top: Math.max(compactGap, music.top - mascotRect.height - compactGap),
+            top: Math.max(compactGap, window.innerHeight - mascotRect.height - compactGap),
           }
           : mascotBusy
             ? clampPosition({ left: mascotRect.left, top: mascotRect.top }, mascotRect)
@@ -2614,24 +2573,15 @@ function App() {
               top: Math.max(compactGap, window.innerHeight - mascotRect.height - compactGap),
             };
 
-        setFloatingPositions({ mascot: mascotPosition, music });
+        setFloatingPositions({ mascot: mascotPosition });
         return;
       }
 
-      const music = musicBusy
-        ? { left: musicRect.left, top: musicRect.top }
-        : choosePosition(musicDock, mascotBusy ? mascotRect : null);
-      const musicAvoidRect = {
-        left: music.left,
-        top: music.top,
-        right: music.left + musicRect.width,
-        bottom: music.top + musicRect.height,
-      };
       const mascotPosition = mascotBusy
         ? { left: mascotRect.left, top: mascotRect.top }
-        : choosePosition(mascot, musicAvoidRect);
+        : choosePosition(mascot);
 
-      setFloatingPositions({ mascot: mascotPosition, music });
+      setFloatingPositions({ mascot: mascotPosition });
     };
 
     let timer;
@@ -2802,7 +2752,6 @@ function App() {
 
   const currentPageIndex = sitePages.indexOf(currentPage);
   const nextPagePath = sitePages[currentPageIndex + 1] || null;
-  const isEmbeddedDesktopPage = new URLSearchParams(window.location.search).has('desktopPageWindow');
   const websiteTaskbarApp = desktopPageApps.find((app) => app.page === currentPage) || desktopPageApps[0];
 
   const startPageDrag = (event) => {
@@ -2946,16 +2895,6 @@ function App() {
       onContextMenu={showDesktopContextMenu}
     >
       <div className="desktop-wallpaper" aria-hidden="true">
-        <video
-          className="desktop-wallpaper-video"
-          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-          loop
-          muted
-          playsInline
-          preload="metadata"
-        >
-          <source src="/asmita-ambient-loop.mp4" type="video/mp4" />
-        </video>
         <span className="desktop-wallpaper-tint" />
       </div>
       <div className="desktop-status" aria-hidden="true">ASMITA.EXE · Y2K SYSTEM ONLINE</div>
@@ -3173,22 +3112,6 @@ function App() {
             </div>
             <p className="hero-microcopy">best viewed with a little daydreaming</p>
           </div>
-          <div className="hero-art" aria-label="A little snapshot of ASMITA">
-            <div className="hero-sparkle sparkle-one">✦</div>
-            <div className="hero-sparkle sparkle-two">♡</div>
-            <div className="hero-photo">
-              <ResponsivePhoto photo={photos[0]} sizes="(max-width: 600px) 70vw, 270px" loading="eager" />
-              <span className="photo-label">THE ORIGINAL ANGEL ✧</span>
-            </div>
-            <HiddenCatSticker
-              id="hero"
-              placement="hero"
-              variant="starry"
-              isFound={foundCats.includes('hero')}
-              onFind={findHiddenCat}
-            />
-            <div className="hero-sticker sticker-bottom">ur<br />a star!</div>
-          </div>
           <div className="hero-scribble" aria-hidden="true">♡</div>
         </section>
 
@@ -3359,13 +3282,10 @@ function App() {
             </div>
             <div className={`heart-game-board${heartGameActive ? ' is-active' : ''}${heartGameWon ? ' is-reward' : ''}`} role="group" aria-label="Catch the heart game board">
               {heartGameWon ? (
-                <video
-                  src="/heart-game-reward.mp4"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  aria-label="Your Catch the Hearts game reward video"
-                />
+                    <div className="heart-game-win-message" role="status">
+                      <span>♡</span>
+                      <strong>You caught every heart!</strong>
+                    </div>
               ) : heartGameActive ? (
                 <button
                   type="button"
@@ -3449,56 +3369,6 @@ function App() {
           >♡</span>
         ))}
       </div>
-
-      <audio
-        className="background-audio"
-        ref={audioRef}
-        src={trackPath}
-        loop
-        preload="none"
-        onPlay={() => setMusicPlaying(true)}
-        onPause={() => setMusicPlaying(false)}
-        onError={() => {
-          setMusicPlaying(false);
-          setMusicError('The song could not load. Check the MP3 file and try again.');
-        }}
-      />
-      <aside
-        className={`music-dock${currentPage === 'birthday' ? '' : ' is-floating'}${musicPlaying ? ' is-playing' : ''}`}
-        ref={musicDockRef}
-        style={currentPage !== 'birthday' && floatingPositions.music ? {
-          left: `${floatingPositions.music.left}px`,
-          top: `${floatingPositions.music.top}px`,
-          right: 'auto',
-          bottom: 'auto',
-        } : undefined}
-        aria-label="Background music player"
-      >
-        <button
-          type="button"
-          className="music-dock-toggle"
-          onClick={toggleMusic}
-          aria-label={musicPlaying ? 'Pause song' : 'Play song'}
-          aria-pressed={musicPlaying}
-        >
-          <span aria-hidden="true">{musicPlaying ? 'Ⅱ' : '▶'}</span>
-        </button>
-        <div className="music-dock-info">
-          <span className="music-dock-title">{suppliedTrack.name}</span>
-          <span className="music-dock-status">{musicError || (musicPlaying ? 'playing on repeat' : 'tap to play · loops forever')}</span>
-        </div>
-        <span className="music-equalizer" aria-hidden="true">
-          <i /><i /><i /><i /><i />
-        </span>
-        <span className="music-loop" aria-label="Repeat enabled">↻</span>
-        <HiddenCatSticker
-          id="music"
-          placement="music"
-          variant="starry"
-          isFound={foundCats.includes('music')}
-          onFind={findHiddenCat}
-        />
-      </aside>
 
       <div
         className={`mascot-wrap${currentPage === 'birthday' ? '' : ' is-floating'}${pookieMessage ? ' has-message' : ''}${heartGameActive ? ' is-game-active' : ''}`}
@@ -3640,18 +3510,9 @@ function App() {
           <p className="eyebrow">TODAY IS ALL YOURS</p>
           <h2 id="birthday-surprise-title">Happy birthday, ASMITA!</h2>
           <p className="birthday-message">I hope this next trip around the sun brings you the kind of joy you give everyone else: big laughs, soft days, favorite songs, and a hundred little reasons to feel loved. You deserve all of it.</p>
-          <div className="birthday-photos" aria-label="A few favorite memories">
-            {[photos[6], photos[4], photos[2]].map((photo) => (
-              <ResponsivePhoto
-                photo={photo}
-                sizes="(max-width: 520px) 28vw, 138px"
-                key={photo.src}
-              />
-            ))}
-          </div>
           <p className="birthday-music-note">There's a song waiting just for you ♡</p>
-          <button type="button" className="button button-dark" onClick={toggleMusic}>
-            {musicPlaying ? 'pause your birthday song' : 'play your birthday song'} <span>{musicPlaying ? 'Ⅱ' : '♫'}</span>
+          <button type="button" className="button button-dark" onClick={() => openUtilityWindow('mixtape')}>
+            open the mixtape player <span>♫</span>
           </button>
           <p className="birthday-signoff">With all the love in this little corner,<br /><strong>your secret keeper ♡</strong></p>
         </div>
@@ -3702,7 +3563,7 @@ function App() {
             </div>
           </header>
           <div className="desktop-window-content desktop-window-content--utility">
-            {renderUtilityWindowContent(app.id)}
+            {renderUtilityWindowContent(app.id, app)}
           </div>
           {!app.maximized && (
             <div

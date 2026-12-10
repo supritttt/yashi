@@ -82,7 +82,7 @@ img { display: block; max-width: 100%; }
 .desktop-window { position: absolute; z-index: 2; display: flex; min-width: 320px; min-height: 240px; flex-direction: column; overflow: hidden; padding: 5px; border: 1px solid #fff; border-radius: 12px; background: linear-gradient(145deg, #f4e9f4, #d9cce3 65%, #d2e8e7); box-shadow: inset 0 1px #fff, 0 14px 40px #35263a32, 0 3px 8px #35263a18; animation: desktop-window-open 180ms var(--ease-premium) both; }
 .desktop-window--website { top: 20px; left: clamp(94px, 11vw, 156px); width: min(1320px, calc(100vw - 184px)); height: calc(100dvh - 76px); }
 .desktop-window--computer { top: clamp(72px, 17vh, 155px); left: clamp(132px, 24vw, 300px); width: min(440px, calc(100vw - 120px)); height: min(370px, calc(100dvh - 105px)); }
-.desktop-window--mixtape { top: clamp(88px, 20vh, 190px); left: clamp(150px, 34vw, 410px); width: min(390px, calc(100vw - 130px)); height: min(350px, calc(100dvh - 115px)); }
+.desktop-window--mixtape { top: clamp(40px, 8vh, 90px); left: clamp(100px, 20vw, 240px); width: min(560px, calc(100vw - 120px)); height: min(760px, calc(100dvh - 95px)); }
 .desktop-window--readme { top: clamp(108px, 23vh, 220px); left: clamp(165px, 30vw, 360px); width: min(400px, calc(100vw - 125px)); height: min(320px, calc(100dvh - 110px)); }
 .desktop-window--page-home,
 .desktop-window--page-scrapbook,
@@ -934,42 +934,7 @@ h1, h2, p { margin-top: 0; }
 .music-section-toggle span:first-child { font-size: 9px; }
 .music-heart { position: absolute; top: 18px; right: 22px; color: #edacd1; font-size: 20px; animation: heartbeat 2s ease-in-out infinite; }
 
-.music-dock {
-  position: fixed;
-  z-index: 15;
-  bottom: 17px;
-  left: 18px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: min(310px, calc(100vw - 100px));
-  min-height: 66px;
-  padding: 9px 13px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface-gradient);
-  box-shadow: 0 8px 26px #49315117;
-  backdrop-filter: blur(12px);
-}
-html.photobooth-visible .music-dock.is-floating,
 html.photobooth-visible .mascot-wrap.is-floating { visibility: hidden; opacity: 0; pointer-events: none; }
-.music-dock.is-floating { transition: left 2.8s ease-in-out, top 2.8s ease-in-out; }
-.music-dock-toggle { display: grid; flex: 0 0 39px; place-items: center; width: 39px; height: 39px; border: 0; border-radius: 50%; color: #fff; background: var(--pink-dark); box-shadow: 0 3px 0 #b64183; font-size: 13px; transition: transform 220ms var(--ease-premium), background 220ms ease, box-shadow 220ms ease; }
-.music-dock-toggle:hover { background: #c94388; transform: translateY(-1px); }
-.music-dock-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
-.music-dock-info { display: grid; flex: 1; min-width: 0; gap: 4px; }
-.music-dock-title { overflow: hidden; color: #51385e; font: 10px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
-.music-dock-status { overflow: hidden; color: #9b7d98; font: 8px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
-.music-dock.is-playing .music-dock-status { color: #bd4d91; }
-.music-equalizer { display: flex; align-items: center; gap: 2px; height: 22px; }
-.music-equalizer i { width: 3px; height: 5px; border-radius: 4px; background: #dc79b0; }
-.music-dock.is-playing .music-equalizer i { animation: equalize .65s ease-in-out infinite alternate; }
-.music-dock.is-playing .music-equalizer i:nth-child(2) { animation-delay: -.4s; }
-.music-dock.is-playing .music-equalizer i:nth-child(3) { animation-delay: -.15s; }
-.music-dock.is-playing .music-equalizer i:nth-child(4) { animation-delay: -.52s; }
-.music-dock.is-playing .music-equalizer i:nth-child(5) { animation-delay: -.27s; }
-.music-loop { color: #9b72a4; font: 17px var(--mono); }
-.background-audio { display: none; }
 
 .message-jar-section { padding-top: 56px; padding-bottom: 48px; }
 .message-jar-card {
@@ -1383,10 +1348,9 @@ dialog { color: var(--ink); }
   .music-card { width: 88%; gap: 28px; padding: 34px 28px; }
   .cassette-label { font-size: 13px; }
   .secret-scribble { right: 3%; }
-  .music-dock { right: auto; bottom: 12px; left: 12px; }
   .mascot-wrap { right: 12px; bottom: 12px; }
   .mascot-wrap.has-message { right: 12px; bottom: 90px; }
-  .music-dock.is-floating, .mascot-wrap.is-floating { transition: none; }
+  .mascot-wrap.is-floating { transition: none; }
   .site { padding-bottom: 84px; }
   .photobooth-layout { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1505,11 +1469,6 @@ dialog { color: var(--ink); }
   .easter-message { right: 12px; bottom: 91px; }
   .mascot, .mascot-wrap { width: 60px; height: 60px; }
   .mascot-wrap.has-message { width: min(270px, calc(100vw - 24px)); min-height: 150px; height: 150px; }
-  .music-dock { bottom: 12px; left: 12px; gap: 8px; width: min(270px, calc(100vw - 92px)); min-height: 58px; padding: 7px 9px; }
-  .music-dock-toggle { flex-basis: 35px; width: 35px; height: 35px; }
-  .music-dock-title { font-size: 9px; }
-  .music-dock-status { font-size: 7px; }
-  .music-equalizer { gap: 2px; }
   .photobooth-card { padding: 21px 15px; }
   .photobooth-layout { gap: 22px; }
   .photobooth-shot-rail { gap: 7px; }
@@ -1530,7 +1489,6 @@ dialog { color: var(--ink); }
   .photo-editor { padding: 13px 10px; }
   .photo-editor-window-menu { gap: 0 8px; padding-right: 5px; padding-left: 5px; font-size: 8px; }
   .photo-editor-comparison { grid-template-columns: 38px minmax(0, 1fr) 36px; gap: 6px; }
-  .music-dock { width: min(270px, calc(100vw - 104px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1547,7 +1505,6 @@ dialog { color: var(--ink); }
   .cassette,
   .cassette.is-playing .cassette-reels i,
   .music-heart,
-  .music-dock.is-playing .music-equalizer i,
   .jar-sparkle,
   .date-ideas-deco,
   .birthday-teaser-sparkle,
@@ -1557,7 +1514,7 @@ dialog { color: var(--ink); }
   main.is-page-dragging,
   main.is-page-turning { animation: none !important; filter: none !important; transform: none !important; transition: none !important; }
   .page-tear-trace { display: none; }
-  .music-dock.is-floating, .mascot-wrap.is-floating { transition: none !important; }
+  .mascot-wrap.is-floating { transition: none !important; }
   .reveal-heading { opacity: 1; transform: none; }
   .heart-pop-layer { display: none; }
   .mascot-eye { animation: none; }
