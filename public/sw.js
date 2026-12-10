@@ -11,6 +11,7 @@ const SHELL_FILES = [
   'pwa-icon-192.png',
   'pwa-icon-512.png',
   'filter-preview-sample.jpg',
+  'asmita-ambient-loop.mp4',
 ];
 
 self.addEventListener('install', (event) => {

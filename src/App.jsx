@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import PhotoEditor from './photo-editor/PhotoEditor';
-import MixtapePlayerWindow from './music/MixtapePlayerWindow.jsx';
+import SongPlayerWindow from './music/SongPlayerWindow.jsx';
 
 const photos = [];
 
@@ -1051,7 +1051,7 @@ const desktopCustomizationStorageKey = 'yashi-desktop-customization-v1';
 const MAX_DESKTOP_STICKERS = 12;
 const desktopUtilityApps = [
   { id: 'computer', label: 'My Computer', title: 'My Computer' },
-  { id: 'mixtape', label: 'Mixtape Player', title: 'YASHI Mixtape' },
+  { id: 'mixtape', label: 'Song Player', title: 'YASHI Song Player' },
   { id: 'readme', label: 'Read Me', title: 'A little note.txt' },
   { id: 'personalize', label: 'Personalize', title: 'Personalize Desktop' },
 ];
@@ -1443,8 +1443,8 @@ function PhotoWeb({ children }) {
 }
 
 function getBirthdayCountdown(now = new Date()) {
-  const isBirthday = now.getMonth() === 11 && now.getDate() === 20;
-  const birthday = new Date(now.getFullYear(), 11, 20);
+  const isBirthday = now.getMonth() === 11 && now.getDate() === 16;
+  const birthday = new Date(now.getFullYear(), 11, 16);
   if (!isBirthday && now > birthday) birthday.setFullYear(birthday.getFullYear() + 1);
 
   const remaining = Math.max(0, birthday.getTime() - now.getTime());
@@ -2194,7 +2194,7 @@ function App() {
     if (id === 'mixtape') {
       return (
         <div className="mixtape-window-app">
-          <MixtapePlayerWindow
+          <SongPlayerWindow
             minimized={Boolean(appState?.minimized || appState?.closing)}
           />
           <HiddenCatSticker
@@ -2895,6 +2895,16 @@ function App() {
       onContextMenu={showDesktopContextMenu}
     >
       <div className="desktop-wallpaper" aria-hidden="true">
+        <video
+          className="desktop-wallpaper-video"
+          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+        >
+          <source src="/asmita-ambient-loop.mp4" type="video/mp4" />
+        </video>
         <span className="desktop-wallpaper-tint" />
       </div>
       <div className="desktop-status" aria-hidden="true">YASHI.EXE · Y2K SYSTEM ONLINE</div>
@@ -3312,11 +3322,11 @@ function App() {
         <section className="birthday-teaser section-wrap" aria-labelledby="birthday-title">
           <span className="birthday-teaser-sparkle" aria-hidden="true">✦</span>
           <span className="cat-sticker cat-sticker--birthday" aria-hidden="true"><CatStickerArt variant="lavender" /></span>
-          <p className="eyebrow">DECEMBER 20 · YASHI'S DAY</p>
+          <p className="eyebrow">DECEMBER 16 · YASHI'S DAY</p>
           <h2 className="reveal-heading" id="birthday-title">A little surprise is counting down...</h2>
           <p className="birthday-teaser-copy">Pookie is keeping one more tiny secret safe for your special day.</p>
           {!birthdayCountdown.isBirthday ? (
-            <div className="birthday-countdown" aria-label="Time remaining until December 20">
+            <div className="birthday-countdown" aria-label="Time remaining until December 16">
               <span><strong>{birthdayCountdown.days}</strong><small>days</small></span>
               <b>:</b>
               <span><strong>{String(birthdayCountdown.hours).padStart(2, '0')}</strong><small>hours</small></span>
@@ -3334,7 +3344,7 @@ function App() {
             disabled={!birthdayCountdown.isBirthday}
             onClick={openBirthdaySurprise}
           >
-            {birthdayCountdown.isBirthday ? 'open your birthday surprise' : 'sealed until December 20'} <span>{birthdayCountdown.isBirthday ? '♡' : '🔒'}</span>
+            {birthdayCountdown.isBirthday ? 'open your birthday surprise' : 'sealed until December 16'} <span>{birthdayCountdown.isBirthday ? '♡' : '🔒'}</span>
           </button>
         </section>
           </div>
@@ -3513,7 +3523,7 @@ function App() {
           <p className="birthday-message">I hope this next trip around the sun brings you the kind of joy you give everyone else: big laughs, soft days, favorite songs, and a hundred little reasons to feel loved. You deserve all of it.</p>
           <p className="birthday-music-note">There's a song waiting just for you ♡</p>
           <button type="button" className="button button-dark" onClick={() => openUtilityWindow('mixtape')}>
-            open the mixtape player <span>♫</span>
+            play your song <span>♫</span>
           </button>
           <p className="birthday-signoff">With all the love in this little corner,<br /><strong>your secret keeper ♡</strong></p>
         </div>
